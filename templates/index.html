@@ -27,9 +27,7 @@
         <div class="card-producto">
 
           <!-- Imagen del producto -->
-          <img src="{{ url_for('static', filename='images/' + p.imagen) }}"
-     alt="{{ p.nombre }}"
-     style="width:100%; height:200px; object-fit:cover; border-radius:12px 12px 0 0;">
+          <div class="img-placeholder">🍞</div>
 
           <div class="card-body">
             <h5>{{ p.nombre }}</h5>

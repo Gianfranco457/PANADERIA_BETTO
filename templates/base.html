@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Panadería Betto{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-betto fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">🍞</span>
+        <span class="brand-name">Panadería Betto</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="/#productos">Productos</a>
+          </li>
+          {% if session.get('usuario') %}
+            <li class="nav-item">
+              <span class="nav-link nav-user">👤 {{ session['usuario'] }}</span>
+            </li>
+            {% if session.get('rol') == 'admin' %}
+            <li class="nav-item">
+              <a class="nav-link" href="/admin">⚙️ Admin</a>
+            </li>
+            {% endif %}
+            <li class="nav-item">
+              <a class="btn btn-outline-golden btn-sm" href="/logout">Cerrar sesión</a>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="/login">Ingresar</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-golden btn-sm" href="/registro">Registrarse</a>
+            </li>
+          {% endif %}
+          <li class="nav-item">
+            <a class="btn btn-carrito btn-sm" href="/carrito">
+              🛒 <span class="carrito-badge">{{ cantidad if cantidad is defined else 0 }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FLASH MESSAGES -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- CONTENIDO -->
+  {% block contenido %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer class="footer-betto">
+    <div class="container text-center">
+      <div class="footer-brand">🍞 Panadería Betto</div>
+      <p class="footer-texto">Panes y postres artesanales hechos con amor cada día</p>
+      <p class="footer-copy">© 2025 Panadería Betto — Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

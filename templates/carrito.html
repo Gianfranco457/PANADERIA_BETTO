@@ -13,20 +13,30 @@
         <table class="table mb-0">
           <thead>
             <tr>
-              <th>#</th>
               <th>Producto</th>
-              <th>Precio</th>
+              <th>Precio unit.</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
               <th>Acción</th>
             </tr>
           </thead>
           <tbody>
             {% for p in productos %}
             <tr>
-              <td class="text-muted">{{ loop.index }}</td>
               <td><strong>{{ p.nombre }}</strong></td>
               <td class="precio-producto" style="font-size:1rem;">S/ {{ "%.2f"|format(p.precio) }}</td>
               <td>
-                <a href="/eliminar_carrito/{{ loop.index0 }}" class="btn-eliminar">
+                <div class="d-flex align-items-center gap-2">
+                  <a href="/disminuir_carrito/{{ p.id }}" class="btn-cantidad">−</a>
+                  <span class="cantidad-num">{{ p.cantidad }}</span>
+                  <a href="/aumentar_carrito/{{ p.id }}" class="btn-cantidad">+</a>
+                </div>
+              </td>
+              <td style="font-weight:600; color:#4A2C17;">
+                S/ {{ "%.2f"|format(p.precio * p.cantidad) }}
+              </td>
+              <td>
+                <a href="/eliminar_carrito/{{ p.id }}" class="btn-eliminar">
                   🗑 Eliminar
                 </a>
               </td>
@@ -60,4 +70,33 @@
 
   </div>
 </div>
+
+<style>
+  .btn-cantidad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f0e6d9;
+    color: #4A2C17;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  .btn-cantidad:hover {
+    background: #D4A843;
+    color: #fff;
+  }
+  .cantidad-num {
+    font-size: 1rem;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    color: #4A2C17;
+  }
+</style>
 {% endblock %}

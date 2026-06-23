@@ -36,9 +36,7 @@
                 S/ {{ "%.2f"|format(p.precio * p.cantidad) }}
               </td>
               <td>
-                <a href="/eliminar_carrito/{{ p.id }}" class="btn-eliminar">
-                  🗑 Eliminar
-                </a>
+                <a href="/eliminar_carrito/{{ p.id }}" class="btn-eliminar">🗑 Eliminar</a>
               </td>
             </tr>
             {% endfor %}
@@ -46,14 +44,24 @@
         </table>
       </div>
 
+      <!-- RESUMEN Y BOTÓN REALIZAR PEDIDO -->
       <div class="total-carrito d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
           <p class="total-label mb-1">Total a pagar</p>
           <p class="total-monto mb-0">S/ {{ "%.2f"|format(total) }}</p>
         </div>
-        <div class="d-flex gap-3">
+        <div class="d-flex gap-3 align-items-center">
           <a href="/" class="btn-seguir">← Seguir comprando</a>
-          <a href="#" class="btn-pedir">Realizar pedido</a>
+
+          {% if session.get('usuario') %}
+            <!-- Usuario logueado: mostrar botón de confirmar -->
+            <form action="/realizar_pedido" method="post" style="margin:0;">
+              <button type="submit" class="btn-pedir">✅ Confirmar pedido</button>
+            </form>
+          {% else %}
+            <!-- No logueado: redirigir a login -->
+            <a href="/login" class="btn-pedir">🔑 Inicia sesión para pedir</a>
+          {% endif %}
         </div>
       </div>
 
@@ -71,32 +79,50 @@
   </div>
 </div>
 
+<!-- MODAL DE PEDIDO CONFIRMADO -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      {% if category == 'success' %}
+      <div class="modal fade show" id="modalPedido" tabindex="-1" style="display:block; background:rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content" style="border-radius:20px; border:none; overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#4A2C17,#D4A843); padding:32px; text-align:center;">
+              <div style="font-size:3.5rem; margin-bottom:12px;">🎉</div>
+              <h4 style="color:#fff; font-family:'Playfair Display',serif; margin:0;">¡Pedido confirmado!</h4>
+            </div>
+            <div class="modal-body text-center p-4">
+              <p style="font-size:1rem; color:#555; margin-bottom:20px;">{{ message }}</p>
+              <a href="/" class="btn-pedir" style="display:inline-block;">🍞 Seguir comprando</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
 <style>
   .btn-cantidad {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #f0e6d9;
-    color: #4A2C17;
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.15s;
-    line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #f0e6d9; color: #4A2C17;
+    font-size: 1.1rem; font-weight: 700;
+    text-decoration: none; transition: background 0.15s; line-height: 1;
+    border: none;
   }
-  .btn-cantidad:hover {
-    background: #D4A843;
-    color: #fff;
-  }
+  .btn-cantidad:hover { background: #D4A843; color: #fff; }
   .cantidad-num {
-    font-size: 1rem;
-    font-weight: 700;
-    min-width: 24px;
-    text-align: center;
-    color: #4A2C17;
+    font-size: 1rem; font-weight: 700;
+    min-width: 24px; text-align: center; color: #4A2C17;
   }
+  .btn-pedir {
+    background: linear-gradient(135deg, #4A2C17, #7A4A2A);
+    color: #fff; border: none; padding: 12px 24px;
+    border-radius: 30px; font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+  }
+  .btn-pedir:hover { opacity: 0.88; color: #fff; }
 </style>
 {% endblock %}
